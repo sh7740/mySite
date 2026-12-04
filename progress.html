@@ -43,7 +43,16 @@
         </div>
         <p class="muted">경로를 선택하면 해당 하반기 과제가 집계에 포함됩니다. 기록은 이 브라우저에 저장됩니다.</p>
         <p id="save-status" role="status"></p>
-        <div id="task-list"></div>
+        <div id="task-list">
+          <section id="growth-tasks" class="evaluation-group" aria-labelledby="growth-title">
+            <h3 id="growth-title">성장 실행계획</h3>
+            <div id="growth-rows"></div>
+          </section>
+          <section id="career-tasks" class="evaluation-group" aria-labelledby="career-tasks-title">
+            <h3 id="career-tasks-title">커리어 자산 개발</h3>
+            <div id="career-rows"></div>
+          </section>
+        </div>
       </section>
     </div>
   </main>

@@ -31,7 +31,8 @@ const levels = [[0, '미착수'], [25, '준비'], [50, '진행 중'], [75, '검�
 const key = 'mySite.growth-2027.v1';
 const route = document.getElementById('route');
 const status = document.getElementById('save-status');
-const taskList = document.getElementById('task-list');
+const growthRows = document.getElementById('growth-rows');
+const careerRows = document.getElementById('career-rows');
 let state = { route: 'pending', entries: {} };
 try {
   const saved = localStorage.getItem(key);
@@ -136,28 +137,15 @@ function taskRow([id, month, title, evidence]) {
   return row;
 }
 
-function taskGroup(title, tasks) {
-  const section = element('section');
-  section.className = 'evaluation-group';
-  section.append(element('h3', title), ...tasks.map(taskRow));
-  return section;
-}
-
-function renderTasks() {
-  taskList.replaceChildren(
-    taskGroup('성장 실행계획', activeGrowth()),
-    taskGroup('커리어 자산 개발', career)
-  );
-}
-
 route.addEventListener('change', () => {
   if (save({ ...state, route: route.value })) {
     status.textContent = '하반기 경로를 저장했습니다.';
     renderOverview();
-    renderTasks();
+    growthRows.replaceChildren(...activeGrowth().map(taskRow));
   } else {
     route.value = state.route;
   }
 });
 renderOverview();
-renderTasks();
+growthRows.replaceChildren(...activeGrowth().map(taskRow));
+careerRows.replaceChildren(...career.map(taskRow));

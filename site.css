@@ -86,7 +86,12 @@ dt { color: #465d51; font-weight: 650; }
 .study li + li { border-top: 1px solid var(--border); }
 .muted { color: #465d51; }
 #progress { font-size: 1.3rem; font-weight: 750; }
-.resource-intro { margin-bottom: 1rem; }
+.resource-card { display: grid; gap: .85rem; }
+.resource-card h3 { margin: 0; }
+.resource-image { display: block; border: 1px solid var(--border); border-radius: 12px; }
+.resource-image img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.resource-action { justify-self: start; font-weight: 650; }
+.evaluation-group { scroll-margin-top: 1rem; }
 .evaluation-heading { padding-block: clamp(2.5rem, 6vw, 5rem); }
 .evaluation-heading p { margin-top: .65rem; }
 .evaluation { display: grid; gap: 1rem; padding-block: 1.5rem 3rem; }
