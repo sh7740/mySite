@@ -3,76 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>어서오세요</title>
+  <meta name="description" content="교육 및 컨설팅을 제공하는 사하청년창업지원센터입니다.">
+  <title>사하청년창업지원센터</title>
   <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, "Malgun Gothic", sans-serif;
+      color: #162941;
+      background: #f3f7fb;
+      line-height: 1.6;
+    }
     * { box-sizing: border-box; }
-    body {
-      min-height: 100vh;
-      margin: 0;
+    body { margin: 0; }
+    .wrap { width: min(68rem, calc(100% - 2rem)); margin-inline: auto; }
+    header { background: #fff; border-bottom: 1px solid #dce5ef; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .5rem 1.25rem;
+      padding-block: 1rem;
+    }
+    nav a { color: inherit; font-weight: 700; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 3px solid #1984d3; outline-offset: 4px; }
+    .hero {
+      padding-block: clamp(4rem, 12vw, 8rem);
+      background: linear-gradient(125deg, #102d52, #164779);
+      color: #fff;
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 7vw, 4rem); line-height: 1.2; word-break: keep-all; }
+    .hero p { margin: 1rem 0 1.5rem; font-size: clamp(1.1rem, 3vw, 1.4rem); color: #d7e9fb; }
+    .button {
+      display: inline-block;
+      border-radius: .5rem;
+      padding: .65rem 1rem;
+      color: #102d52;
+      background: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .details { padding-block: clamp(2rem, 6vw, 4rem); }
+    h2 { margin: 0 0 1rem; font-size: 1.5rem; }
+    dl {
       display: grid;
-      place-items: center;
-      padding: 1rem;
-      background: radial-gradient(ellipse at top, #e3f1ff, #f5f8fc 70%);
-      color: #162741;
-      font: 1rem/1.5 system-ui, sans-serif;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: 1rem;
+      margin: 0;
     }
-    main {
-      width: min(100%, 28rem);
-      padding: clamp(1.5rem, 6vw, 3rem);
-      border: 1px solid #dce6f2;
-      border-radius: 1.5rem;
-      background: white;
-      box-shadow: 0 18px 50px #173d7114;
+    dl > div {
+      padding: 1.25rem;
+      border: 1px solid #dce5ef;
+      border-radius: .85rem;
+      background: #fff;
     }
-    h1 { margin: 0 0 1.5rem; font-size: clamp(2rem, 7vw, 2.75rem); }
-    label { display: block; margin-bottom: .5rem; font-weight: 600; }
-    input, button { width: 100%; border-radius: .75rem; padding: .75rem 1rem; font: inherit; }
-    input { border: 1px solid #788ba3; color: inherit; background: white; }
-    button {
-      margin-top: .75rem;
-      border: 0;
-      background: #2055b5;
-      color: white;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button:hover { background: #184493; }
-    :focus-visible { outline: 3px solid #1765cc; outline-offset: 3px; }
-    #result { margin: 0; overflow-wrap: anywhere; }
-    #result:not(:empty) {
-      margin-top: 1.25rem;
-      padding: .85rem 1rem;
-      border-radius: .75rem;
-      background: #eaf3ff;
-      font-weight: 700;
-    }
+    dt { color: #425b76; font-weight: 600; }
+    dd { margin: .4rem 0 0; font-weight: 700; overflow-wrap: anywhere; }
+    dd a { color: #164c86; }
   </style>
 </head>
 <body>
-  <main>
-    <h1>어서오세요</h1>
-    <form>
-      <label for="name">이름</label>
-      <input id="name" autocomplete="name" placeholder="이름을 입력해 주세요" required>
-      <button type="submit">확인</button>
-    </form>
-    <p id="result" role="status"></p>
+  <header>
+    <nav class="wrap" aria-label="주 메뉴">
+      <a href="#home">사하청년창업지원센터</a>
+      <a href="#about">센터 정보</a>
+    </nav>
+  </header>
+  <main id="home">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap">
+        <h1 id="title">사하청년창업지원센터</h1>
+        <p>교육 및 컨설팅</p>
+        <a class="button" href="mailto:youngyilove@gmail.com">이메일 문의</a>
+      </div>
+    </section>
+    <section class="details wrap" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">센터 정보</h2>
+      <dl>
+        <div>
+          <dt>대표자</dt>
+          <dd>ABC</dd>
+        </div>
+        <div>
+          <dt>사업 분야</dt>
+          <dd>교육 및 컨설팅</dd>
+        </div>
+        <div>
+          <dt>이메일</dt>
+          <dd><a href="mailto:youngyilove@gmail.com">youngyilove@gmail.com</a></dd>
+        </div>
+      </dl>
+    </section>
   </main>
-  <script>
-    const form = document.querySelector('form');
-    const input = document.getElementById('name');
-    const result = document.getElementById('result');
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const name = input.value.trim();
-      if (!name) {
-        result.textContent = '이름을 입력해 주세요.';
-        input.focus();
-        return;
-      }
-      result.textContent = name + ' 님, 어서오세요!';
-    });
-  </script>
 </body>
 </html>
