@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>컴활 1급 실기 학습 | 사하청년창업지원센터</title>
+  <style>
+    :root { font: 1rem/1.6 system-ui, sans-serif; color: #162941; background: #f3f7fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #102d52; color: white; padding-block: 1rem 1.75rem; }
+    header a { color: inherit; }
+    h1, h2, p { margin: 0; }
+    h1 { margin-top: .5rem; font-size: clamp(1.65rem, 5vw, 2.5rem); }
+    h2 { font-size: 1.25rem; margin-bottom: .7rem; }
+    .wrap { width: min(62rem, calc(100% - 2rem)); margin-inline: auto; }
+    main { display: grid; gap: 1rem; padding-block: 1.5rem; }
+    section { padding: clamp(1rem, 4vw, 1.5rem); border: 1px solid #dce5ef; border-radius: .85rem; background: white; }
+    .columns, .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+    label { display: block; font-weight: 600; }
+    input, button { font: inherit; }
+    input { width: 100%; min-width: 0; padding: .55rem; border: 1px solid #71849c; border-radius: .45rem; }
+    button { border: 1px solid #164779; border-radius: .45rem; padding: .45rem .8rem; color: white; background: #164779; cursor: pointer; }
+    button.secondary { color: #164779; background: white; }
+    :focus-visible { outline: 3px solid #1984d3; outline-offset: 3px; }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+    ul { padding: 0; margin: 0; list-style: none; }
+    li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; padding: .65rem 0; border-bottom: 1px solid #dce5ef; overflow-wrap: anywhere; }
+    li:last-child { border-bottom: 0; }
+    .muted { color: #425b76; }
+    #progress { font-size: 1.3rem; font-weight: 700; }
+  </style>
+  <script src="study.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="index.html">사하청년창업지원센터</a>
+      <h1>컴활 1급 실기 학습</h1>
+      <p>4주 동안 기출문제 3회분 풀기</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="columns">
+      <section>
+        <h2>기출 풀이 진행률</h2>
+        <p id="progress"></p>
+        <p id="goal-period" class="muted"></p>
+      </section>
+      <section>
+        <h2>오늘 복습할 문제</h2>
+        <p id="review-empty" tabindex="-1">복습할 문제가 없습니다.</p>
+        <ul id="reviews"></ul>
+      </section>
+    </div>
+    <section>
+      <h2>4주 학습 목표</h2>
+      <form id="goal-form">
+        <label for="goal-start">시작일</label>
+        <input type="date" id="goal-start" required>
+        <div class="actions"><button type="submit">목표 저장</button></div>
+      </form>
+      <p id="goal-status" role="status"></p>
+    </section>
+    <section>
+      <h2 id="record-title">학습 기록 추가</h2>
+      <form id="record-form">
+        <div class="fields">
+          <div><label for="study-date">학습 날짜</label><input id="study-date" type="date" required></div>
+          <div><label for="round">기출 회차</label><input id="round" placeholder="예: 2025년 1회" required></div>
+          <div><label for="problems">틀린 문제 번호</label><input id="problems" placeholder="예: 1, 2-3 (정답이면 비워 두세요)"></div>
+          <div><label for="review-date">복습 예정일</label><input id="review-date" type="date"></div>
+        </div>
+        <div class="actions">
+          <button type="submit">기록 저장</button>
+          <button id="cancel" class="secondary" type="button" hidden>수정 취소</button>
+        </div>
+      </form>
+      <p id="record-status" role="status"></p>
+    </section>
+    <section>
+      <h2>학습 기록</h2>
+      <p id="record-empty">저장된 학습 기록이 없습니다.</p>
+      <ul id="records"></ul>
+    </section>
+  </main>
+</body>
+</html>
