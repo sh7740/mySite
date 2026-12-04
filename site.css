@@ -86,3 +86,39 @@ dt { color: #465d51; font-weight: 650; }
 .study li + li { border-top: 1px solid var(--border); }
 .muted { color: #465d51; }
 #progress { font-size: 1.3rem; font-weight: 750; }
+.resource-intro { margin-bottom: 1rem; }
+.evaluation-heading { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.evaluation-heading p { margin-top: .65rem; }
+.evaluation { display: grid; gap: 1rem; padding-block: 1.5rem 3rem; }
+.overall { font-size: clamp(1.45rem, 4vw, 2rem); font-weight: 750; color: var(--green); }
+.evaluation progress { width: 100%; height: .85rem; accent-color: var(--accent); }
+.evaluation #overall-bar { height: 1.3rem; }
+.breakdown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .65rem;
+  margin-block: 1rem;
+}
+.breakdown > div { padding: .75rem; border-radius: 12px; background: var(--cream); }
+.evaluation-controls { margin: 1rem 0 .5rem; }
+.evaluation label { display: block; font-weight: 650; }
+.evaluation select, .evaluation textarea {
+  display: block;
+  width: 100%;
+  margin-top: .25rem;
+  padding: .6rem;
+  border: 1px solid #708277;
+  border-radius: .45rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+.evaluation select { max-width: 21rem; }
+.evaluation textarea { resize: vertical; }
+.evaluation-group { margin-top: 1.5rem; }
+.evaluation-task { margin-top: .4rem; padding-top: .25rem; }
+.evaluation-task summary { overflow-wrap: anywhere; }
+.evaluation-task summary > span:last-child { margin-inline-start: .75rem; font-weight: 750; }
+.evaluation-task form { display: grid; gap: .75rem; margin: .5rem 0 1rem; }
+.evaluation-task button { justify-self: start; }
+#save-status { color: var(--green); }

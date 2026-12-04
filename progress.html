@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 실행 평가표 | 사하청년창업지원센터</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="progress.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap" aria-label="주 메뉴">
+      <a class="brand" href="index.html">사하청년창업지원센터</a>
+      <a href="index.html#career">커리어 자료</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap evaluation-heading">
+        <h1 id="page-title">2027 실행 평가표</h1>
+        <p>성장 실행계획서와 커리어 자산 분석서의 과제를 점검하세요.</p>
+      </div>
+    </section>
+    <div class="wrap evaluation">
+      <section class="card" aria-labelledby="overview-title">
+        <h2 id="overview-title">한눈에 보는 진행 상황</h2>
+        <p id="overall" class="overall" aria-live="polite"></p>
+        <progress id="overall-bar" max="100" value="0" aria-label="연간 전체 진행률"></progress>
+        <div id="breakdown" class="breakdown"></div>
+        <p class="muted">전체 진행률은 등록된 과제의 진행 단계 점수를 동일한 비중으로 평균한 값입니다.</p>
+      </section>
+      <section class="card" aria-labelledby="tasks-title">
+        <h2 id="tasks-title">과제별 실행 및 평가</h2>
+        <p>0% 미착수 · 25% 준비 · 50% 진행 중 · 75% 검토 중 · 100% 완료</p>
+        <div class="evaluation-controls">
+          <label for="route">하반기 실행 경로
+            <select id="route">
+              <option value="pending">상반기 결과 대기</option>
+              <option value="a">A · 합격 후 직무 적응</option>
+              <option value="b">B · 하반기 재도전</option>
+            </select>
+          </label>
+        </div>
+        <p class="muted">경로를 선택하면 해당 하반기 과제가 집계에 포함됩니다. 기록은 이 브라우저에 저장됩니다.</p>
+        <p id="save-status" role="status"></p>
+        <div id="task-list"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
